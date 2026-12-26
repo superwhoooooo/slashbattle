@@ -1168,7 +1168,7 @@ setDamageHooks({
   },
   hit(monster, damage, cause, lethal) {
     if (!game || TRAIT_EXCLUDED.has(cause)) return
-    if (cause === 'magic' && staffBoons.length) staffStormHit(monster, damage, lethal)
+    if (cause === 'magic' && staffBoons.length && !duelMode) staffStormHit(monster, damage, lethal)
     const trait = heroTrait()
     const t = tn()
     heroState.hits++
@@ -1420,7 +1420,7 @@ function staffStormHit(monster, damage, lethal) {
 
 // Every frame: the orbs' looks, Comet Core scorching what it flies past, and the zones the orbs left behind.
 function stepStaffStorms(dt, now) {
-  staffBoonIds = new Set(staffBoons.map((u) => u.id))
+  staffBoonIds = new Set(duelMode ? [] : staffBoons.map((u) => u.id)) // (a duel is fought with a plain staff: no storm boons)
   staffFx.updateOrbs(bulletPool, staffBoonIds, now)
   staffFx.stepSpikes(now)
   if (!game || dt <= 0) return
